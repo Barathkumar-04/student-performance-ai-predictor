@@ -1,192 +1,205 @@
 # 🎓 Student Performance AI Predictor
 
-## Project Overview
+### Machine Learning-Based Student Academic Performance Prediction
 
-The Student Performance AI Predictor is a machine learning application designed to predict students' academic performance using demographic, family, social and academic information.
+An interactive Machine Learning application that predicts student academic performance using demographic, social, family, and academic-related information.
 
-The project uses two supervised machine learning algorithms — Logistic Regression and Random Forest — to classify students into two categories:
+The project implements and compares two supervised Machine Learning classification algorithms: Logistic Regression and Random Forest.
 
-- Pass
-- Fail
+---
 
-The application provides predictions, probability comparisons, model evaluation metrics and visualisations through an interactive Streamlit dashboard.
+## 📌 Project Overview
+
+Student academic performance can be influenced by multiple factors, including previous grades, study habits, family background, school support, and lifestyle.
+
+This project explores how Machine Learning can analyse these factors and predict whether a student is likely to pass or fail.
+
+The application provides an interactive web interface where users can enter student information, generate predictions, and compare the results of two trained Machine Learning models.
+
+---
 
 ## 🎯 Project Objectives
 
-- Clean and prepare student academic and demographic data.
-- Perform Exploratory Data Analysis (EDA).
-- Identify factors influencing student academic performance.
-- Develop and train machine learning classification models.
-- Compare the performance of different algorithms.
-- Evaluate models using appropriate classification metrics.
-- Build an interactive application for student performance prediction.
+- Analyse student academic performance data.
+- Identify relevant factors associated with academic outcomes.
+- Develop supervised Machine Learning classification models.
+- Compare Logistic Regression and Random Forest performance.
+- Evaluate models using standard classification metrics.
+- Build an interactive prediction application using Streamlit.
+- Demonstrate how predictive analytics can support educational decision-making.
 
-## 📂 Dataset
+---
 
-**Dataset:** Student Performance Dataset – Mathematics (`student-mat.csv`)
+## 📊 Dataset
 
-**Source:** UCI Machine Learning Repository – Student Performance Dataset.
+**Dataset:** Student Performance Dataset  
+**Source:** UCI Machine Learning Repository  
+**Subject:** Mathematics student performance
 
-Dataset characteristics:
-- Records: 395 students.
-- Attributes: 33 columns.
-- Target variable: Final Grade (G3).
-- Classification output: Pass or Fail.
+The dataset contains information relating to:
 
-The dataset includes demographic, family, lifestyle and academic information.
+- Student demographics
+- Family background
+- School and educational support
+- Study habits
+- Social and lifestyle factors
+- Previous academic grades
+- Final mathematics grade
 
-## 🛠️ Technologies Used
+The mathematics dataset contains 395 student records and 33 attributes.
+
+---
+
+## 🤖 Machine Learning Models
+
+### 1. Logistic Regression
+
+Logistic Regression is a supervised classification algorithm used to estimate the probability of a student belonging to a particular performance category.
+
+It provides a baseline classification model and supports probability-based predictions.
+
+### 2. Random Forest
+
+Random Forest is an ensemble learning algorithm that combines multiple decision trees to improve classification performance and capture nonlinear relationships within the dataset.
+
+It is used to compare predictive performance against Logistic Regression.
+
+---
+
+## 📈 Model Evaluation
+
+The models are evaluated using the following performance metrics:
+
+| Metric | Description |
+|---|---|
+| Accuracy | Overall proportion of correct predictions |
+| Precision | Proportion of predicted positive cases that are correct |
+| Recall | Proportion of actual positive cases correctly identified |
+| F1 Score | Harmonic mean of precision and recall |
+| ROC-AUC | Ability to distinguish between the two outcome classes |
+
+Additional evaluation outputs include:
+
+- Confusion matrices
+- Classification reports
+- ROC-AUC results
+- Model comparison visualisations
+
+---
+
+## 🖥️ Application Features
+
+The Streamlit application includes:
+
+- Interactive student data input form
+- Student academic performance prediction
+- Logistic Regression prediction
+- Random Forest prediction
+- Prediction probability comparison
+- Model performance dashboard
+- Dataset overview and statistical summaries
+- Model evaluation section
+- Feature importance visualisation
+- Model comparison charts
+
+---
+
+## 🛠️ Technology Stack
 
 | Technology | Purpose |
 |---|---|
 | Python | Programming language |
-| Pandas | Data manipulation |
+| Pandas | Data processing |
 | NumPy | Numerical operations |
-| Scikit-learn | Machine learning |
-| Matplotlib | Data visualisation |
+| Scikit-learn | Machine Learning and model evaluation |
 | Streamlit | Interactive web application |
+| Matplotlib | Data visualisation |
+| Seaborn | Statistical visualisation |
 | Joblib | Saving and loading trained models |
-| Jupyter Notebook | Model development and experimentation |
-| VS Code | Development environment |
+| Google Colab | Model development and experimentation |
+| Visual Studio Code | Application development |
+| Git and GitHub | Version control and project hosting |
 
-## 🤖 Machine Learning Algorithms
+---
 
-### 1. Logistic Regression
-
-Logistic Regression is a supervised classification algorithm used to estimate the probability of a student belonging to the Pass or Fail category.
-
-### 2. Random Forest
-
-Random Forest is an ensemble learning algorithm that combines multiple decision trees to produce a classification result.
-
-Both algorithms are evaluated using the same test dataset.
-
-## 📊 Model Evaluation
-
-The models are evaluated using:
-
-- Accuracy
-- Precision
-- Recall
-- F1-score
-- Confusion Matrix
-- ROC Curve
-- Area Under the Curve (AUC)
-
-### Reported Results
-
-| Metric | Logistic Regression | Random Forest |
-|---|---:|---:|
-| Accuracy | 87.34% | 87.34% |
-| Precision (weighted) | 88.9% | 88.9% |
-| Recall (weighted) | 87.3% | 87.3% |
-| F1-score (weighted) | 87.6% | 87.6% |
-| ROC-AUC | 94.85% | 93.00% |
-
-These are the current recorded evaluation results from the project notebook.
-
-## 📈 Key Features
-
-- Interactive student information input form.
-- Pass/Fail predictions from two ML models.
-- Prediction probability comparison.
-- Model agreement indicator.
-- Dataset statistics dashboard.
-- Confusion matrix visualisations.
-- ROC curve and AUC comparison.
-- Classification reports.
-- Feature importance analysis.
-- Model performance comparison.
-- Sidebar navigation.
-
-## 🏗️ Project Structure
+## 📂 Project Structure
 
 ```text
-Student-Performance-AI-Predictor/
+student-performance-ai-predictor/
 │
 ├── app.py
 ├── app copy.py
+├── Student_Performance_AI_Predictor.ipynb
 ├── student-mat.csv
+│
 ├── logistic_model.pkl
 ├── random_forest_model.pkl
-├── confusion_matrices.json
+│
 ├── classification_report.json
+├── confusion_matrices.json
 ├── roc_results.json
-├── Student_Performance_AI_Predictor.ipynb
-└── README.md
+│
+├── README.md
+└── requirements.txt
 ```
 
-## ⚙️ Installation and Setup
+---
+
+## 🚀 Installation and Execution
 
 ### Step 1: Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/Barathkumar-04/student-performance-ai-predictor.git
 ```
 
 ### Step 2: Navigate to the project folder
 
 ```bash
-cd Student-Performance-AI-Predictor
+cd student-performance-ai-predictor
 ```
 
 ### Step 3: Install dependencies
 
 ```bash
-pip install streamlit pandas numpy scikit-learn matplotlib joblib
+pip install -r requirements.txt
 ```
 
-### Step 4: Run the application
+### Step 4: Run the Streamlit application
 
 ```bash
 streamlit run app.py
 ```
 
-The application will open in your browser.
+The application will open in your default web browser.
 
-## 🚀 Application Workflow
+---
 
-1. Load and explore the student dataset.
-2. Clean and preprocess the data.
-3. Train Logistic Regression and Random Forest models.
-4. Evaluate model performance.
-5. Save trained models using Joblib.
-6. Load the models into the Streamlit application.
-7. Enter student information.
-8. Generate Pass/Fail predictions.
-9. Compare model predictions and evaluation results.
+## 🔬 Research Significance
 
-## 🔍 Limitations
+This project demonstrates the application of supervised Machine Learning in educational data analytics.
 
-- Predictions depend on the quality and representativeness of the dataset.
-- The dataset contains information from a particular educational context.
-- Model performance may differ when applied to other student populations.
-- Predictions should not be treated as guaranteed academic outcomes.
-- The system should support, rather than replace, professional educational judgement.
+By comparing Logistic Regression and Random Forest, the project explores how different classification algorithms can be used to predict academic performance and support data-driven educational insights.
 
-## 🔮 Future Improvements
+The application is intended as a predictive demonstration and should not be used as the sole basis for educational decisions.
 
-- Test the models on additional student datasets.
-- Explore more advanced classification algorithms.
-- Improve explainability using SHAP.
-- Introduce additional student support recommendations.
-- Deploy the application on a cloud platform.
-- Evaluate model fairness across student groups.
+---
 
-## 👨‍💻 Project Information
+## ⚠️ Disclaimer
 
-**Project:** Student Performance AI Predictor
+Predictions are based on patterns learned from historical student data. They are estimates and do not guarantee an individual's future academic performance.
 
-**Organisation:** CognoRise Infotech
+---
 
-**Internship:** Machine Learning Internship
+## 👨‍💻 Author
 
-**Category:** Artificial Intelligence and Machine Learning
+**Barath Kumar Janakiraman**
 
-## 📌 Conclusion
+MSc Artificial Intelligence  
+University of East London
 
-This project demonstrates how machine learning can be applied to educational data to identify patterns associated with student academic performance.
+---
 
-By comparing Logistic Regression and Random Forest, the project provides an interactive approach to student performance prediction and model evaluation.
+## 📌 Project Status
 
-The application demonstrates the practical integration of Python, machine learning and Streamlit.
+Machine Learning model development, evaluation, and interactive Streamlit application completed. GitHub project repository established.
