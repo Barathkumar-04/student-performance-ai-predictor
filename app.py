@@ -1003,7 +1003,10 @@ st.info(
 import json
 import os
 
-roc_file = "roc_results (1).json"
+roc_file = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)),
+    "roc_results (1).json"
+)
 
 if os.path.exists(roc_file):
 
