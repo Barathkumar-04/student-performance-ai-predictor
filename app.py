@@ -1019,9 +1019,14 @@ if roc_files:
     lr_auc = roc_results["Logistic Regression"]
     rf_auc = roc_results["Random Forest"]
 
-    st.metric("Logistic Regression ROC-AUC", f"{lr_auc * 100:.2f}%")
-    st.metric("Random Forest ROC-AUC", f"{rf_auc * 100:.2f}%")
-
+    st.metric(
+    "Logistic Regression ROC-AUC",
+    f"{float(lr_auc) * 100:.2f}%"
+)
+    st.metric(
+    "Random Forest ROC-AUC",
+    f"{float(rf_auc) * 100:.2f}%"
+)
     st.bar_chart({
         "Logistic Regression": [lr_auc],
         "Random Forest": [rf_auc]
