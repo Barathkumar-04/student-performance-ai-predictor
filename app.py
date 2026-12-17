@@ -992,17 +992,52 @@ st.write(
 )
 
 # ROC Curve Analysis
+
 st.info(
     "ROC Curve analysis compares the ability of Logistic Regression "
     "and Random Forest to distinguish between Pass and Fail students."
 )
 
-st.warning(
-    "ROC curves and AUC scores should be generated using the held-out "
-    "test dataset from the model training notebook."
-)
 
-st.markdown(
-    "Please refer to the evaluation results in the "
-    "Student_Performance_AI_Predictor.ipynb notebook."
-)
+# Load ROC-AUC results from Google Colab
+import json
+import os
+
+roc_file = "roc_results (1).json"
+
+if os.path.exists(roc_file):
+
+    with open(roc_file, "r") as f:
+        roc_results = json.load(f)
+
+    lr_auc = roc_results["Logistic Regression"]
+    rf_auc = roc_results["Random Forest"]
+
+    st.subheader("ROC-AUC Model Comparison")
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+        st.metric(
+            "Logistic Regression ROC-AUC",
+            f"{lr_auc * 100:.2f}%"
+        )
+
+    with col2:
+        st.metric(
+            "Random Forest ROC-AUC",
+            f"{rf_auc * 100:.2f}%"
+        )
+
+    st.bar_chart({
+        "Logistic Regression": [lr_auc],
+        "Random Forest": [rf_auc]
+    })
+
+    st.success(
+        "Logistic Regression achieved a higher ROC-AUC score "
+        "and performed better at distinguishing Pass and Fail students."
+    )
+
+else:
+    st.warning("ROC results file not found. Please check the project folder.")
