@@ -917,13 +917,21 @@ with col1:
 
     fig, ax = plt.subplots()
 
-    disp = ConfusionMatrixDisplay(
-        confusion_matrix=lr_cm,
-        display_labels=["Fail", "Pass"]
-    )
+    ax.imshow(lr_cm, cmap="Blues")
 
-    disp.plot(cmap="Blues", ax=ax)
+    ax.set_xticks([0, 1])
+    ax.set_yticks([0, 1])
+
+    ax.set_xticklabels(["Fail", "Pass"])
+    ax.set_yticklabels(["Fail", "Pass"])
+
+    ax.set_xlabel("Predicted Label")
+    ax.set_ylabel("True Label")
     ax.set_title("Logistic Regression Confusion Matrix")
+
+    for i in range(2):
+        for j in range(2):
+            ax.text(j, i, lr_cm[i][j], ha="center", va="center")
 
     st.pyplot(fig)
     plt.close(fig)
