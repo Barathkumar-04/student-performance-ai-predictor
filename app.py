@@ -991,45 +991,18 @@ st.write(
     "and Random Forest to distinguish between Pass and Fail."
 )
 
-# Actual test labels and predicted probabilities
-lr_probabilities = logistic_model.predict_proba(X_test)[:, 1]
-rf_probabilities = random_forest_model.predict_proba(X_test)[:, 1]
-
-# Calculate ROC values
-lr_fpr, lr_tpr, _ = roc_curve(y_test, lr_probabilities)
-rf_fpr, rf_tpr, _ = roc_curve(y_test, rf_probabilities)
-
-# Calculate ROC-AUC
-lr_auc = roc_auc_score(y_test, lr_probabilities)
-rf_auc = roc_auc_score(y_test, rf_probabilities)
-
-# Plot ROC curves
-fig, ax = plt.subplots(figsize=(8, 6))
-
-ax.plot(
-    lr_fpr,
-    lr_tpr,
-    label=f"Logistic Regression (AUC = {lr_auc:.3f})"
-)
-
-ax.plot(
-    rf_fpr,
-    rf_tpr,
-    label=f"Random Forest (AUC = {rf_auc:.3f})"
-)
-
-ax.plot([0, 1], [0, 1], linestyle="--", label="Random Classifier")
-
-ax.set_xlabel("False Positive Rate")
-ax.set_ylabel("True Positive Rate")
-ax.set_title("ROC Curve - Student Performance Prediction")
-ax.legend()
-ax.grid(True)
-
-st.pyplot(fig)
-plt.close(fig)
-
+# ROC Curve Analysis
 st.info(
-    "A higher ROC-AUC score indicates better discrimination "
-    "between Pass and Fail classes."
+    "ROC Curve analysis compares the ability of Logistic Regression "
+    "and Random Forest to distinguish between Pass and Fail students."
+)
+
+st.warning(
+    "ROC curves and AUC scores should be generated using the held-out "
+    "test dataset from the model training notebook."
+)
+
+st.markdown(
+    "Please refer to the evaluation results in the "
+    "Student_Performance_AI_Predictor.ipynb notebook."
 )
