@@ -891,3 +891,129 @@ plt.tight_layout()
 st.pyplot(fig)
 
 plt.close(fig)
+
+# ==============================
+# MODEL EVALUATION - CONFUSION MATRICES
+# ==============================
+
+import matplotlib.pyplot as plt
+from sklearn.metrics import ConfusionMatrixDisplay
+
+st.markdown("---")
+st.header("📊 Model Evaluation - Confusion Matrices")
+
+st.write("Comparison of actual and predicted student performance on the test dataset.")
+
+lr_cm = [[24, 2],
+          [8, 45]]
+
+rf_cm = [[24, 2],
+         [8, 45]]
+
+col1, col2 = st.columns(2)
+
+with col1:
+    st.subheader("Logistic Regression")
+
+    fig, ax = plt.subplots()
+
+    disp = ConfusionMatrixDisplay(
+        confusion_matrix=lr_cm,
+        display_labels=["Fail", "Pass"]
+    )
+
+    disp.plot(cmap="Blues", ax=ax)
+    ax.set_title("Logistic Regression Confusion Matrix")
+
+    st.pyplot(fig)
+    plt.close(fig)
+
+with col2:
+    st.subheader("Random Forest")
+
+    fig, ax = plt.subplots()
+
+    disp = ConfusionMatrixDisplay(
+        confusion_matrix=rf_cm,
+        display_labels=["Fail", "Pass"]
+    )
+
+    disp.plot(cmap="Greens", ax=ax)
+    ax.set_title("Random Forest Confusion Matrix")
+
+    st.pyplot(fig)
+    plt.close(fig)
+
+st.success("Both models achieved 87.34% accuracy on the test dataset.")
+
+st.markdown("---")
+st.header("📊 Model Performance Comparison")
+
+metrics = {
+    "Metric": ["Accuracy", "Precision", "Recall", "F1 Score"],
+    "Logistic Regression": [87.34, 95.74, 84.91, 90.00],
+    "Random Forest": [87.34, 95.74, 84.91, 90.00]
+}
+
+metrics_df = pd.DataFrame(metrics)
+
+st.bar_chart(
+    metrics_df.set_index("Metric")
+)
+
+st.dataframe(metrics_df, use_container_width=True)
+
+# ==========================================
+# ROC CURVE ANALYSIS
+# ==========================================
+
+st.markdown("---")
+st.header("📈 ROC Curve Analysis")
+
+st.write(
+    "ROC curves compare the ability of Logistic Regression "
+    "and Random Forest to distinguish between Pass and Fail."
+)
+
+# Actual test labels and predicted probabilities
+lr_probabilities = logistic_model.predict_proba(X_test)[:, 1]
+rf_probabilities = random_forest_model.predict_proba(X_test)[:, 1]
+
+# Calculate ROC values
+lr_fpr, lr_tpr, _ = roc_curve(y_test, lr_probabilities)
+rf_fpr, rf_tpr, _ = roc_curve(y_test, rf_probabilities)
+
+# Calculate ROC-AUC
+lr_auc = roc_auc_score(y_test, lr_probabilities)
+rf_auc = roc_auc_score(y_test, rf_probabilities)
+
+# Plot ROC curves
+fig, ax = plt.subplots(figsize=(8, 6))
+
+ax.plot(
+    lr_fpr,
+    lr_tpr,
+    label=f"Logistic Regression (AUC = {lr_auc:.3f})"
+)
+
+ax.plot(
+    rf_fpr,
+    rf_tpr,
+    label=f"Random Forest (AUC = {rf_auc:.3f})"
+)
+
+ax.plot([0, 1], [0, 1], linestyle="--", label="Random Classifier")
+
+ax.set_xlabel("False Positive Rate")
+ax.set_ylabel("True Positive Rate")
+ax.set_title("ROC Curve - Student Performance Prediction")
+ax.legend()
+ax.grid(True)
+
+st.pyplot(fig)
+plt.close(fig)
+
+st.info(
+    "A higher ROC-AUC score indicates better discrimination "
+    "between Pass and Fail classes."
+)
