@@ -1016,8 +1016,8 @@ if roc_files:
     with open(roc_files[0], "r") as f:
         roc_results = json.load(f)
 
-lr_auc = float(roc_results["Logistic Regression"])
-rf_auc = float(roc_results["Random Forest"])
+lr_auc = float(roc_results["Logistic Regression"]["auc"])
+rf_auc = float(roc_results["Random Forest"]["auc"])
 
 col1, col2 = st.columns(2)
 
