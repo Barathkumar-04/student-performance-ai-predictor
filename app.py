@@ -1016,32 +1016,36 @@ if roc_files:
     with open(roc_files[0], "r") as f:
         roc_results = json.load(f)
 
-    lr_auc = roc_results["Logistic Regression"]
-    rf_auc = roc_results["Random Forest"]
+lr_auc = float(roc_results["Logistic Regression"])
+rf_auc = float(roc_results["Random Forest"])
 
-    st.metric(
-    "Logistic Regression ROC-AUC",
-    f"{float(lr_auc) * 100:.2f}%"
-)
-    st.metric(
-    "Random Forest ROC-AUC",
-    f"{float(rf_auc) * 100:.2f}%"
-)
-    st.bar_chart({
-        "Logistic Regression": [lr_auc],
-        "Random Forest": [rf_auc]
-    })
+col1, col2 = st.columns(2)
 
-else:
-    st.error("ROC JSON file not found anywhere in the app folder.")
+with col1:
+    st.metric(
+        "Logistic Regression ROC-AUC",
+        f"{lr_auc * 100:.2f}%"
+    )
+
+with col2:
+    st.metric(
+        "Random Forest ROC-AUC",
+        f"{rf_auc * 100:.2f}%"
+    )
+
+st.bar_chart({
+    "Logistic Regression": [lr_auc],
+    "Random Forest": [rf_auc]
+})
+
 
 if os.path.exists(roc_file):
 
     with open(roc_file, "r") as f:
         roc_results = json.load(f)
 
-    lr_auc = roc_results["Logistic Regression"]
-    rf_auc = roc_results["Random Forest"]
+    lr_auc = float(roc_results["Logistic Regression"])
+    rf_auc = float(roc_results["Random Forest"])
 
     st.subheader("ROC-AUC Model Comparison")
 
@@ -1064,10 +1068,16 @@ if os.path.exists(roc_file):
         "Random Forest": [rf_auc]
     })
 
-    st.success(
-        "Logistic Regression achieved a higher ROC-AUC score "
-        "and performed better at distinguishing Pass and Fail students."
-    )
+    if lr_auc > rf_auc:
+        st.success(
+            "Logistic Regression achieved a higher ROC-AUC score."
+        )
+    elif rf_auc > lr_auc:
+        st.success(
+            "Random Forest achieved a higher ROC-AUC score."
+        )
+    else:
+        st.info("Both models achieved the same ROC-AUC score.")
 
 else:
     st.warning("ROC results file not found. Please check the project folder.")
