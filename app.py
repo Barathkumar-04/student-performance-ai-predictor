@@ -1003,10 +1003,32 @@ st.info(
 import json
 import os
 
-roc_file = os.path.join(
-    os.path.dirname(os.path.abspath(__file__)),
-    "roc_results (1).json"
+import glob
+
+project_folder = os.path.dirname(os.path.abspath(__file__))
+
+roc_files = glob.glob(
+    os.path.join(project_folder, "**", "roc_results*.json"),
+    recursive=True
 )
+
+if roc_files:
+    with open(roc_files[0], "r") as f:
+        roc_results = json.load(f)
+
+    lr_auc = roc_results["Logistic Regression"]
+    rf_auc = roc_results["Random Forest"]
+
+    st.metric("Logistic Regression ROC-AUC", f"{lr_auc * 100:.2f}%")
+    st.metric("Random Forest ROC-AUC", f"{rf_auc * 100:.2f}%")
+
+    st.bar_chart({
+        "Logistic Regression": [lr_auc],
+        "Random Forest": [rf_auc]
+    })
+
+else:
+    st.error("ROC JSON file not found anywhere in the app folder.")
 
 if os.path.exists(roc_file):
 
