@@ -750,6 +750,63 @@ else:
         feature_importance_df,
         use_container_width=True
     )
+
+    # ==========================================
+# EXPLAINABLE AI - SHAP ANALYSIS
+# ==========================================
+
+st.divider()
+
+st.header("🧠 Explainable AI - SHAP Analysis")
+
+st.write(
+    "SHAP explains how student features influence the Random Forest "
+    "model's prediction."
+)
+
+try:
+    import shap
+
+    # Select the trained Random Forest estimator
+    rf_estimator = random_forest_model.steps[-1][1]
+
+    # Get the preprocessed student input
+   transformed_input = random_forest_model[:-1].transform(
+    student_data
+)
+    
+    # Create SHAP explainer
+    explainer = shap.TreeExplainer(rf_estimator)
+
+    # Calculate SHAP values
+    shap_values = explainer.shap_values(transformed_input)
+
+    st.subheader("Feature Contribution to Prediction")
+
+    if isinstance(shap_values, list):
+        shap_values_to_plot = shap_values[-1]
+    else:
+        shap_values_to_plot = shap_values
+
+    shap_values_to_plot = np.array(shap_values_to_plot)
+
+    if shap_values_to_plot.ndim == 3:
+        shap_values_to_plot = shap_values_to_plot[:, :, -1]
+
+    shap_df = pd.DataFrame(
+        shap_values_to_plot,
+        columns=feature_names
+    )
+
+    st.bar_chart(
+        shap_df.abs().mean().sort_values(ascending=False).head(10)
+    )
+
+    st.success("SHAP analysis completed successfully!")
+
+except Exception as e:
+    st.warning(f"SHAP analysis could not be generated: {e}")
+
 # --------------------------------
 # ROC CURVE AND AUC ANALYSIS
 # --------------------------------
