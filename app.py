@@ -1034,9 +1034,9 @@ with col2:
     )
 
 st.bar_chart({
-    "Logistic Regression": [lr_auc],
-    "Random Forest": [rf_auc]
-})
+    "Model": ["Logistic Regression", "Random Forest"],
+    "ROC-AUC": [lr_auc, rf_auc]
+}, x="Model", y="ROC-AUC")
 
 roc_file = "roc_results (1).json"
 if os.path.exists(roc_file):
@@ -1064,9 +1064,9 @@ if os.path.exists(roc_file):
         )
 
     st.bar_chart({
-        "Logistic Regression": [lr_auc],
-        "Random Forest": [rf_auc]
-    })
+        "Model": ["Logistic Regression", "Random Forest"],
+        "ROC-AUC": [lr_auc, rf_auc]
+    }, x="Model", y="ROC-AUC")
 
     if lr_auc > rf_auc:
         st.success(
