@@ -1046,7 +1046,7 @@ if os.path.exists(roc_file):
         roc_results = json.load(f)
 
     lr_auc = float(roc_results["Logistic Regression"]["auc"])
-    rf_auc = float(roc_results["Random Forest"])
+    rf_auc = float(roc_results["Random Forest"]["auc"])
 
     st.subheader("ROC-AUC Model Comparison")
 
