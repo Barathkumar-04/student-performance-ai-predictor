@@ -771,9 +771,8 @@ try:
     rf_estimator = random_forest_model.steps[-1][1]
 
     # Get the preprocessed student input
-   transformed_input = random_forest_model[:-1].transform(
-    student_data
-)
+    transformed_input = random_forest_model[:-1].transform(
+    student_data)
     
     # Create SHAP explainer
     explainer = shap.TreeExplainer(rf_estimator)
