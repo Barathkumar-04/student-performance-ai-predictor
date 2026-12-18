@@ -762,7 +762,7 @@ st.header("📈 ROC Curve and AUC Analysis")
 # NOTE: We will use the saved evaluation data from Google Colab.
 
 try:
-    with open("roc_results.json", "r") as file:
+    with open("roc_results (1).json", "r") as file:
         roc_results = json.load(file)
 
     fig, ax = plt.subplots(figsize=(9, 6))
@@ -837,7 +837,7 @@ with open("classification_report.json", "r") as file:
     classification_results = json.load(file)
 
 # Load ROC results
-with open("roc_results.json", "r") as file:
+with open("roc_results (1).json", "r") as file:
     roc_results = json.load(file)
 
 # Extract evaluation metrics
@@ -1039,7 +1039,6 @@ st.bar_chart({
 })
 
 roc_file = "roc_results (1).json"
-
 if os.path.exists(roc_file):
 
     with open(roc_file, "r") as f:
