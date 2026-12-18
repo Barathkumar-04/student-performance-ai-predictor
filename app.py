@@ -1038,10 +1038,7 @@ st.bar_chart({
     "Random Forest": [rf_auc]
 })
 
-roc_file = os.path.join(os.getcwd(), "roc_results (1).json")
-st.write("Current folder:", os.getcwd())
-st.write("ROC file path:", roc_file)
-st.write("File exists:", os.path.exists(roc_file))
+roc_file = "roc_results (1).json"
 
 if os.path.exists(roc_file):
 
